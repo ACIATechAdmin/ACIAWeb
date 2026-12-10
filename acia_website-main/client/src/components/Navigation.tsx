@@ -3,6 +3,9 @@ import { Button } from "@/components/ui/button";
 import { Menu, X } from "lucide-react";
 import { useState } from "react";
 
+/** ACIA Testing & Certification Platform — customer login (external app). */
+const PLATFORM_LOGIN_URL = "https://acia-platform.azurewebsites.net/login";
+
 export default function Navigation() {
   const [isOpen, setIsOpen] = useState(false);
 
@@ -31,6 +34,11 @@ export default function Navigation() {
           <Link href="/about" className="text-gray-700 hover:text-[#005EB8] transition">
             About
           </Link>
+          <a href={PLATFORM_LOGIN_URL}>
+            <Button variant="outline" className="border-[#005EB8] text-[#005EB8] hover:bg-[#005EB8] hover:text-white">
+              Client Login
+            </Button>
+          </a>
           <Link href="/contact" asChild>
             <Button variant="default" className="bg-[#005EB8] hover:bg-[#002D62]">
               Contact Us
@@ -63,6 +71,11 @@ export default function Navigation() {
             <Link href="/about" onClick={() => setIsOpen(false)} className="text-gray-700 hover:text-[#005EB8] transition block py-2">
               About
             </Link>
+            <a href={PLATFORM_LOGIN_URL} onClick={() => setIsOpen(false)}>
+              <Button variant="outline" className="w-full border-[#005EB8] text-[#005EB8] hover:bg-[#005EB8] hover:text-white">
+                Client Login
+              </Button>
+            </a>
             <Link href="/contact" onClick={() => setIsOpen(false)} asChild>
               <Button variant="default" className="w-full bg-[#005EB8] hover:bg-[#002D62]">
                 Contact Us
